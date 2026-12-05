@@ -45,7 +45,10 @@ Facts are **observed** (I saw or measured it) unless marked *inferred*.
 | F21 | Reduced motion | CSS transitions are gated. The view-cube and scrub animations are JS-driven and ignore `prefers-reduced-motion`. **Confirmed** by source. | Motion sensitivity. | Skip `animateView` when the media query matches. | Minor | S | High |
 
 **Claims from the other reviews that I could not reproduce**
-- *X1 Carbon tested-flag mismatch (ChatGPT F07):* in v77 X1C has `tested: true`, a sample 3MF, and no "untested" note. Likely an older file.
+- *X1 Carbon tested-flag mismatch (ChatGPT F07, Qwen F2):* **partly real.** v77 has `tested: true` for X1 Carbon and a sample 3MF. The static HTML note (`#printer-note`) still says the profile "has not been run on a printer yet". That note is hidden because of the flag, so users never see the contradiction. Owner action: confirm the flag is right (open question 7) and delete the stale text.
+- *Qwen: "shift-drag to pan is impossible on mobile":* not reproduced. The canvas already supports two-finger pan and pinch zoom (preview interaction code). Only the Tips wording mentions Shift. Add a touch line to that text.
+- *Qwen: base "8 layers = 1.6 mm":* true only at 0.2 mm layers. Make the Base note say mm and layers for the current layer height (new minor finding).
+- *Qwen: star-shaped constraint has no feedback:* plausible but untested by me. Added to open questions.
 - *"X1C export only raw G-code" (Gemini):* not in v77. X1C exports 3MF from its sample.
 - *"editor-block above the tabs, mode buttons out of sync" (Gemini F-03):* not true since the v77 restructure. Each tab owns its curve buttons and cards.
 - *"No light toggle" (Gemini):* correct, the app follows the OS theme only. This is a design choice, not a defect.
@@ -112,5 +115,7 @@ Keep all capabilities and the 4 tabs.
 4. Is mobile meant for full design, or for view-and-tweak?
 5. Should undo history persist across reloads?
 6. Is PLA-only the intended scope for temperatures?
+7. Has the X1 Carbon profile really been printed? (`tested: true` vs stale "not run" note.)
+8. What happens in the top-down editor when a drag would break the star-shaped rule? Is there visible feedback?
 
 **Not testable here:** physical prints, Bambu Studio import of the 3MF, the untested printer profiles (X2D, P2S), touch hardware.
