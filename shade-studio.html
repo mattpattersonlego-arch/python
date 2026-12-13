@@ -3376,7 +3376,7 @@ if (typeof module !== 'undefined') module.exports = Core;
         const T = await renderThumbs(PP || C.buildPath(SS, MM, rmax || CC.rmax), ob.id);
         zip.file('Metadata/plate_1.png', T.plate); zip.file('Metadata/plate_no_light_1.png', T.plate); zip.file('Metadata/plate_1_small.png', T.small);
         zip.file('Metadata/top_1.png', T.top); zip.file('Metadata/pick_1.png', T.pick);
-        pj.bbox_all = T.bbox; if ((S.nd || 0.4) !== 0.4) pj.nozzle_diameter = S.nd; if (pj.bbox_objects && pj.bbox_objects[0]) Object.assign(pj.bbox_objects[0], { bbox: T.bbox, area: (T.bbox[2] - T.bbox[0]) * (T.bbox[3] - T.bbox[1]), name: what === 'strips' ? 'Test strips' : what === 'sag' ? 'Arch test' : 'Shade' });
+        pj.bbox_all = T.bbox; pj.bed_type = ({ textured: 'textured_plate', smooth: 'hot_plate', cool: 'cool_plate', supertack: 'supertack_plate' })[S.plate] || 'textured_plate'; if ((S.nd || 0.4) !== 0.4) pj.nozzle_diameter = S.nd; if (pj.bbox_objects && pj.bbox_objects[0]) Object.assign(pj.bbox_objects[0], { bbox: T.bbox, area: (T.bbox[2] - T.bbox[0]) * (T.bbox[3] - T.bbox[1]), name: what === 'strips' ? 'Test strips' : what === 'sag' ? 'Arch test' : 'Shade' });
         zip.file('Metadata/plate_1.json', JSON.stringify(pj));
       } catch (e) {}   // if drawing fails, the template's pictures stay; the print itself is unaffected
       if ((S.nd || 0.4) !== 0.4) try {   // the nozzle size the printer compares with what is fitted
